@@ -8,7 +8,7 @@ import { loadChunks } from "./server/lib/retrieve.js";
 async function startServer() {
   const app = express();
   const PORT = 3000;
-const app = express();
+;
 
 app.use(cors({
   origin: "https://hh2-henna-xi.vercel.app",

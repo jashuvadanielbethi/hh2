@@ -135,7 +135,7 @@ export function useVaaniPipeline() {
       }));
 
       try {
-        const response = await fetch("/api/query/stream", {
+        let response = await fetch("/api/query/stream", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -146,10 +146,27 @@ export function useVaaniPipeline() {
             sttDurationMs,
           }),
           signal: controller.signal,
-        });
+        }).catch(() => null);
 
-        if (!response.ok) {
-          throw new Error(`Server returned HTTP ${response.status}`);
+        if (!response || !response.ok) {
+          if (!response || response.status === 404) {
+            response = await fetch("/query/stream", {
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                query: trimmed,
+                preferredLang,
+                sttDurationMs,
+              }),
+              signal: controller.signal,
+            }).catch(() => null);
+          }
+        }
+
+        if (!response || !response.ok) {
+          throw new Error(response ? `Server returned HTTP ${response.status}` : "Unable to reach query endpoint");
         }
 
         if (!response.body) {

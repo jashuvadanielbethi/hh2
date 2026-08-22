@@ -34,19 +34,22 @@ export function useVoiceRecorder({
   const analyserRef = useRef<AnalyserNode | null>(null);
   const animFrameRef = useRef<number | null>(null);
   const abortControllerRef = useRef<AbortController | null>(null);
+  const speechRecognitionRef = useRef<any>(null);
+  const speechTranscriptRef = useRef<string>("");
+  const recordingStartTimeRef = useRef<number>(0);
 
   // Check browser capability on mount
   useEffect(() => {
-    if (
-      typeof window === "undefined" ||
-      !navigator?.mediaDevices?.getUserMedia ||
-      typeof window.MediaRecorder === "undefined"
-    ) {
+    const hasMedia = typeof navigator !== "undefined" && !!navigator?.mediaDevices?.getUserMedia;
+    const hasSpeechRec = typeof window !== "undefined" && (!!(window as any).webkitSpeechRecognition || !!(window as any).SpeechRecognition);
+    const hasRecorder = typeof window !== "undefined" && typeof window.MediaRecorder !== "undefined";
+
+    if (!hasMedia && !hasSpeechRec && !hasRecorder) {
       setIsSupported(false);
     }
   }, []);
 
-  // Helper to safely stop all microphone tracks
+  // Helper to safely stop all microphone tracks and audio context
   const stopTracksAndAudioContext = useCallback(() => {
     if (animFrameRef.current) {
       cancelAnimationFrame(animFrameRef.current);
@@ -91,29 +94,85 @@ export function useVoiceRecorder({
     return "";
   };
 
+  // Get SpeechRecognition language code
+  const getSpeechRecLang = (lang: SupportedLanguage): string => {
+    switch (lang) {
+      case "hi":
+        return "hi-IN";
+      case "te":
+        return "te-IN";
+      case "en":
+      default:
+        return "en-IN";
+    }
+  };
+
   // Start Voice Recording
   const startRecording = useCallback(async () => {
     setErrorMessage(null);
+    speechTranscriptRef.current = "";
+    recordingStartTimeRef.current = Date.now();
 
     if (
       typeof window === "undefined" ||
-      !navigator?.mediaDevices?.getUserMedia ||
-      typeof window.MediaRecorder === "undefined"
+      (!navigator?.mediaDevices?.getUserMedia &&
+        !(window as any).webkitSpeechRecognition &&
+        !(window as any).SpeechRecognition)
     ) {
       setStatus("error");
       setErrorMessage(
-        "Your browser does not support microphone recording. Please use Chrome, Edge, Safari, or type your query."
+        "Your browser does not support voice recording. Please use Chrome, Edge, Safari, or type your query."
       );
       return;
     }
 
-    // Abort any ongoing STT or fetch
+    // Abort any ongoing fetch
     if (abortControllerRef.current) {
       abortControllerRef.current.abort();
       abortControllerRef.current = null;
     }
 
     setStatus("requesting_permission");
+
+    // Try starting Web Speech API in parallel for high-speed client transcription
+    const SpeechRecognitionClass =
+      (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition;
+
+    if (SpeechRecognitionClass) {
+      try {
+        const recognition = new SpeechRecognitionClass();
+        recognition.continuous = true;
+        recognition.interimResults = true;
+        recognition.lang = getSpeechRecLang(preferredLanguage);
+
+        recognition.onresult = (event: any) => {
+          let interim = "";
+          let final = "";
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const transcript = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              final += transcript + " ";
+            } else {
+              interim += transcript;
+            }
+          }
+          const combined = (final + interim).trim();
+          if (combined) {
+            speechTranscriptRef.current = combined;
+            setLastTranscript(combined);
+          }
+        };
+
+        recognition.onerror = (recErr: any) => {
+          console.warn("[WebSpeechAPI] recognition notice:", recErr?.error || recErr);
+        };
+
+        recognition.start();
+        speechRecognitionRef.current = recognition;
+      } catch (e) {
+        console.warn("[WebSpeechAPI] start failed, falling back to MediaRecorder:", e);
+      }
+    }
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
@@ -126,11 +185,10 @@ export function useVoiceRecorder({
 
       mediaStreamRef.current = stream;
 
-      // Initialize AudioContext for live audio visualizer
+      // Initialize AudioContext for visualizer
       try {
         const AudioCtx =
-          window.AudioContext ||
-          (window as any).webkitAudioContext;
+          window.AudioContext || (window as any).webkitAudioContext;
         if (AudioCtx) {
           const audioCtx = new AudioCtx();
           audioContextRef.current = audioCtx;
@@ -177,6 +235,16 @@ export function useVoiceRecorder({
       recorder.onstop = async () => {
         stopTracksAndAudioContext();
 
+        // 1. If Web Speech API already captured the transcript cleanly, deliver it instantly!
+        const webSpeechResult = speechTranscriptRef.current.trim();
+        if (webSpeechResult && webSpeechResult.length > 1) {
+          const duration = Date.now() - recordingStartTimeRef.current;
+          setStatus("idle");
+          setLastTranscript(webSpeechResult);
+          onTranscript(webSpeechResult, preferredLanguage, duration);
+          return;
+        }
+
         const chunks = audioChunksRef.current;
         const actualMime = recorder.mimeType || mimeType || "audio/webm";
         const audioBlob = new Blob(chunks, { type: actualMime });
@@ -187,13 +255,14 @@ export function useVoiceRecorder({
           return;
         }
 
-        // Send to STT Pipeline
+        // 2. Send to Server STT Pipeline (/api/stt with fallback to /stt)
         setStatus("transcribing");
         const controller = new AbortController();
         abortControllerRef.current = controller;
 
         try {
-          const response = await fetch("/api/stt", {
+          // Attempt /api/stt first
+          let response = await fetch("/api/stt", {
             method: "POST",
             headers: {
               "Content-Type": actualMime,
@@ -201,12 +270,27 @@ export function useVoiceRecorder({
             },
             body: audioBlob,
             signal: controller.signal,
-          });
+          }).catch(() => null);
 
-          if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
+          // If 404 or failed, retry with direct /stt
+          if (!response || !response.ok) {
+            if (!response || response.status === 404) {
+              response = await fetch("/stt", {
+                method: "POST",
+                headers: {
+                  "Content-Type": actualMime,
+                  "x-language": preferredLanguage,
+                },
+                body: audioBlob,
+                signal: controller.signal,
+              }).catch(() => null);
+            }
+          }
+
+          if (!response || !response.ok) {
+            const errData = response ? await response.json().catch(() => ({})) : {};
             throw new Error(
-              errData.error || `Speech recognition failed with status ${response.status}`
+              errData.error || (response ? `Speech recognition failed with status ${response.status}` : "Unable to reach server speech recognition service")
             );
           }
 
@@ -224,7 +308,7 @@ export function useVoiceRecorder({
           setLastTranscript(transcript);
           setStatus("idle");
 
-          // Automatically feed recognized transcript to RAG / LLM query runner immediately!
+          // Automatically feed recognized transcript to RAG pipeline
           onTranscript(transcript, data.language, data.durationMs);
         } catch (sttErr: any) {
           if (sttErr.name === "AbortError") {
@@ -243,6 +327,14 @@ export function useVoiceRecorder({
       setStatus("recording");
     } catch (err: any) {
       stopTracksAndAudioContext();
+      if (speechRecognitionRef.current) {
+        try {
+          speechRecognitionRef.current.stop();
+        } catch {
+          // ignore
+        }
+        speechRecognitionRef.current = null;
+      }
       setStatus("error");
 
       const errName = err?.name || "";
@@ -264,6 +356,15 @@ export function useVoiceRecorder({
 
   // Stop Voice Recording
   const stopRecording = useCallback(() => {
+    if (speechRecognitionRef.current) {
+      try {
+        speechRecognitionRef.current.stop();
+      } catch {
+        // ignore
+      }
+      speechRecognitionRef.current = null;
+    }
+
     if (
       mediaRecorderRef.current &&
       mediaRecorderRef.current.state !== "inactive"
@@ -302,6 +403,13 @@ export function useVoiceRecorder({
   useEffect(() => {
     return () => {
       stopTracksAndAudioContext();
+      if (speechRecognitionRef.current) {
+        try {
+          speechRecognitionRef.current.stop();
+        } catch {
+          // ignore
+        }
+      }
       if (abortControllerRef.current) {
         abortControllerRef.current.abort();
       }

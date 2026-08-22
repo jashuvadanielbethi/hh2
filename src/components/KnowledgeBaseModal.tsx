@@ -25,29 +25,40 @@ export const KnowledgeBaseModal: React.FC<KnowledgeBaseModalProps> = ({
   useEffect(() => {
     if (isOpen && documents.length === 0) {
       setLoading(true);
-      fetch("/api/dataset")
-        .then((res) => res.json())
-        .then((data) => {
-          const list = data.allRecords || data.chunks || [];
-          setDocuments(list);
-          if (list.length > 0) {
-            setSelectedDoc(list[0]);
+      (async () => {
+        try {
+          let res = await fetch("/api/dataset").catch(() => null);
+          if (!res || !res.ok) {
+            res = await fetch("/dataset").catch(() => null);
           }
-          setLoading(false);
-        })
-        .catch((err) => {
+          if (res && res.ok) {
+            const data = await res.json();
+            const list = data.allRecords || data.chunks || [];
+            setDocuments(list);
+            if (list.length > 0) {
+              setSelectedDoc(list[0]);
+            }
+          }
+        } catch (err) {
           console.error("Failed to load dataset:", err);
+        } finally {
           setLoading(false);
-        });
+        }
+      })();
     }
   }, [isOpen, documents.length]);
 
   const runSelfTest = async () => {
     setTesting(true);
     try {
-      const res = await fetch("/api/dataset/self-test");
-      const data = await res.json();
-      setTestResults(data);
+      let res = await fetch("/api/dataset/self-test").catch(() => null);
+      if (!res || !res.ok) {
+        res = await fetch("/dataset/self-test").catch(() => null);
+      }
+      if (res && res.ok) {
+        const data = await res.json();
+        setTestResults(data);
+      }
     } catch (e) {
       console.error("Self-test failed:", e);
     } finally {

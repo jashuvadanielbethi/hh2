@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function() {
+        var suppressWs = function(e) {
+          var r = (e && (e.reason || e.message || e)) || '';
+          var s = String((r && r.message) || r || '');
+          if (s.indexOf('WebSocket') !== -1 || s.indexOf('websocket') !== -1 || (r && r.name === 'WebSocketError')) {
+            if (e.preventDefault) e.preventDefault();
+            if (e.stopImmediatePropagation) e.stopImmediatePropagation();
+            return true;
+          }
+        };
+        window.addEventListener('unhandledrejection', suppressWs, true);
+        window.addEventListener('error', suppressWs, true);
+      })();
+    </script>
     <title>VAANI — Voice-Enabled RAG | Hacker House Goa 2026</title>
     <meta name="description" content="Voice-Enabled Multilingual RAG Assistant with Intent Safety Gating, In-Memory Vector Retrieval & Streaming Answer Generation" />
     <link rel="preconnect" href="https://fonts.googleapis.com">

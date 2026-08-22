@@ -20,16 +20,20 @@ async function startServer() {
   loadChunks();
 
   // API Routes FIRST
-  app.get("/api/health", (req, res) => {
+  app.get(["/api/health", "/health"], (req, res) => {
     res.json({ status: "ok", app: "VAANI Voice RAG", port: PORT });
   });
 
   app.use("/api", queryRouter);
+  app.use(queryRouter);
 
   // Vite middleware in dev or static files in prod
   if (process.env.NODE_ENV !== "production") {
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: {
+        middlewareMode: true,
+        hmr: false,
+      },
       appType: "spa",
     });
     app.use(vite.middlewares);

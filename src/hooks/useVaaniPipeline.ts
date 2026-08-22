@@ -135,36 +135,35 @@ export function useVaaniPipeline() {
       }));
 
       try {
-        let response = await fetch("https://hh2-zjgz.onrender.com/api/query/stream", {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            query: trimmed,
-            preferredLang,
-            sttDurationMs,
-          }),
-          signal: controller.signal,
-        }).catch(() => null);
+       let response = await fetch("https://hh2-zjgz.onrender.com/api/query/stream", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+  },
+  body: JSON.stringify({
+    query: trimmed,
+    preferredLang,
+    sttDurationMs,
+  }),
+  signal: controller.signal,
+}).catch(() => null);
 
-        if (!response || !response.ok) {
-          if (!response || response.status === 404) {
-            response = await fetch("/query/stream", {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                query: trimmed,
-                preferredLang,
-                sttDurationMs,
-              }),
-              signal: controller.signal,
-            }).catch(() => null);
-          }
-        }
-
+if (!response || !response.ok) {
+  if (!response || response.status === 404) {
+    response = await fetch("https://hh2-zjgz.onrender.com/api/query/stream", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        query: trimmed,
+        preferredLang,
+        sttDurationMs,
+      }),
+      signal: controller.signal,
+    }).catch(() => null);
+  }
+}
         if (!response || !response.ok) {
           throw new Error(response ? `Server returned HTTP ${response.status}` : "Unable to reach query endpoint");
         }

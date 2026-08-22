@@ -272,21 +272,21 @@ export function useVoiceRecorder({
             signal: controller.signal,
           }).catch(() => null);
 
-          // If 404 or failed, retry with direct /stt
-          if (!response || !response.ok) {
-            if (!response || response.status === 404) {
-              "https://hh2-zjgz.onrender.com/api/stt"
-                method: "POST",
-                headers: {
-                  "Content-Type": actualMime,
-                  "x-language": preferredLanguage,
-                },
-                body: audioBlob,
-                signal: controller.signal,
-              }).catch(() => null);
-            }
-          }
-
+         // If 404 or failed, retry with direct /stt
+if (!response || !response.ok) {
+  if (!response || response.status === 404) {
+    response = await fetch("https://hh2-zjgz.onrender.com/api/stt", {
+      method: "POST",
+      headers: {
+        "Content-Type": actualMime,
+        "x-language": preferredLanguage,
+      },
+      body: audioBlob,
+      signal: controller.signal,
+    }).catch(() => null);
+  }
+}
+        
           if (!response || !response.ok) {
             const errData = response ? await response.json().catch(() => ({})) : {};
             throw new Error(

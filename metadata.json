@@ -1,0 +1,6 @@
+{
+  "name": "VAANI Voice RAG",
+  "description": "Voice-enabled multilingual RAG assistant with speech transcription, intent-based safety gating, in-memory vector retrieval, re-ranking, and streaming response delivery in the Hacker House Goa aesthetic.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

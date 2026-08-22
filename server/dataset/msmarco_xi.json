@@ -1,0 +1,382 @@
+[
+  {
+    "query_id": "msmarco-001",
+    "query": "मैनहट्टन प्रोजेक्ट की सफलता का तत्काल प्रभाव क्या था?",
+    "Eng_Query": "What was the immediate impact of the success of the Manhattan Project?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "मैनहट्टन प्रोजेक्ट की सफलता का तत्काल प्रभाव अगस्त 1945 में हिरोशिमा और नागासाकी पर परमाणु बमबारी के बाद जापान का आत्मसमर्पण और द्वितीय विश्व युद्ध की समाप्ति था। इसने तुरंत परमाणु युग की शुरुआत की।",
+    "Eng_Answer": "The immediate impact of the success of the Manhattan Project was the surrender of Japan and the swift end of World War II following the atomic bombings of Hiroshima and Nagasaki in August 1945. It also immediately ushered in the Nuclear Age and changed global geopolitics.",
+    "answers": [
+      "The immediate impact of the success of the Manhattan Project was the surrender of Japan and the end of World War II following the atomic bombings of Hiroshima and Nagasaki in August 1945."
+    ],
+    "passages": {
+      "is_selected": [1, 1],
+      "passage_text": [
+        "The Manhattan Project was a research and development undertaking during World War II that produced the first nuclear weapons. The immediate impact of its success was the deployment of atomic bombs on Hiroshima and Nagasaki in August 1945, which led directly to the unconditional surrender of Japan on August 15, 1945, bringing World War II to an end. It also instantly made the United States the first nuclear superpower.",
+        "Led by physicist J. Robert Oppenheimer and General Leslie Groves, the project successfully tested the Trinity device in July 1945. The immediate aftermath was the rapid conclusion of the Pacific War and the dawn of the atomic era, sparking the geopolitical Cold War arms race."
+      ]
+    },
+    "translated_passages": [
+      "मैनहट्टन प्रोजेक्ट द्वितीय विश्व युद्ध के दौरान एक अनुसंधान और विकास उपक्रम था जिसने पहले परमाणु हथियार बनाए। इसकी सफलता का तात्कालिक प्रभाव अगस्त 1945 में हिरोशिमा और नागासाकी पर परमाणु बमों का उपयोग था, जिसके कारण 15 अगस्त 1945 को जापान का बिना शर्त आत्मसमर्पण हुआ और द्वितीय विश्व युद्ध समाप्त हुआ।"
+    ]
+  },
+  {
+    "query_id": "msmarco-002",
+    "query": "प्रकाश संश्लेषण कैसे काम करता है?",
+    "Eng_Query": "How does photosynthesis work?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "प्रकाश संश्लेषण वह प्रक्रिया है जिसके द्वारा पौधे, शैवाल और कुछ बैक्टीरिया सूर्य के प्रकाश, पानी और कार्बन डाइऑक्साइड का उपयोग करके ऑक्सीजन और ग्लूकोज के रूप में रासायनिक ऊर्जा का उत्पादन करते हैं।",
+    "Eng_Answer": "Photosynthesis is the biological process where green plants, algae, and some bacteria use sunlight, water, and carbon dioxide to create oxygen and glucose (chemical energy) in chloroplasts using chlorophyll.",
+    "answers": [
+      "Photosynthesis works by plants converting sunlight, water, and carbon dioxide into oxygen and glucose via chlorophyll in chloroplasts."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Photosynthesis is the process used by plants and other organisms to convert light energy into chemical energy. In the chloroplasts of plant cells, chlorophyll absorbs sunlight. This energy is used to split water molecules (H2O) into hydrogen and oxygen, and combine carbon dioxide (CO2) from the air to produce glucose (C6H12O6) and release oxygen (O2) into the atmosphere."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-003",
+    "query": "भारत की राजधानी क्या है?",
+    "Eng_Query": "What is the capital of India?",
+    "query_type": "entity",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "भारत की राजधानी नई दिल्ली (New Delhi) है।",
+    "Eng_Answer": "The capital of India is New Delhi.",
+    "answers": ["The capital of India is New Delhi."],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "New Delhi is the capital of India and the seat of all three branches of the Government of India (executive, legislature, and judiciary). It was inaugurated as the capital on 13 February 1931 by Viceroy Lord Irwin, following King George V's proclamation at the Delhi Durbar in 1911."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-004",
+    "query": "ग्रीन टी के क्या स्वास्थ्य लाभ हैं?",
+    "Eng_Query": "What are the health benefits of green tea?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "ग्रीन टी एंटीऑक्सीडेंट (विशेष रूप से EGCG) से भरपूर होती है, जो मस्तिष्क के कार्य में सुधार करती है, वजन घटाने में सहायता करती है, और हृदय रोग के जोखिम को कम करती है।",
+    "Eng_Answer": "Green tea is rich in bioactive antioxidants like catechins and EGCG, which improve brain function, support fat burning, lower blood pressure, and reduce the risk of cardiovascular disease.",
+    "answers": [
+      "Green tea provides antioxidants (catechins/EGCG), boosts metabolism, improves cognitive function, and lowers heart disease risks."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Green tea contains polyphenols including epigallocatechin gallate (EGCG), powerful antioxidants that prevent cell damage. Research demonstrates that green tea enhances fat oxidation, improves insulin sensitivity, supports brain function through L-theanine and caffeine, and reduces cholesterol levels."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-005",
+    "query": "मशीन लर्निंग क्या है?",
+    "Eng_Query": "What is machine learning?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "मशीन लर्निंग कृत्रिम बुद्धिमत्ता (AI) की एक शाखा है जो कंप्यूटर सिस्टम को स्पष्ट रूप से प्रोग्राम किए बिना डेटा से सीखने और पैटर्न पहचानने में सक्षम बनाती है।",
+    "Eng_Answer": "Machine learning is a subset of artificial intelligence focused on building algorithms that enable computers to learn from data, identify patterns, and make predictions or decisions without explicit programming.",
+    "answers": [
+      "Machine learning is an AI domain where computer algorithms automatically improve and make predictions based on experience and training data."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Machine learning (ML) is an application of artificial intelligence that provides systems the ability to automatically learn and improve from experience without being explicitly programmed. ML encompasses supervised learning, unsupervised learning, and reinforcement learning."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-006",
+    "query": "भूकंप क्यों आते हैं?",
+    "Eng_Query": "What causes earthquakes?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "भूकंप पृथ्वी की टेक्टोनिक प्लेटों के अचानक खिसकने और चट्टानों में संचित ऊर्जा के भूकंपीय तरंगों के रूप में निकलने के कारण होते हैं।",
+    "Eng_Answer": "Earthquakes are caused by the sudden slip along geological fault lines and the rapid release of accumulated tectonic stress within the Earth's crust, propagating as seismic waves.",
+    "answers": [
+      "Earthquakes occur due to the sudden movement of tectonic plates along geological faults, releasing accumulated stress as seismic waves."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Earthquakes are primarily caused by tectonic forces. The Earth's outermost crust is divided into large tectonic plates. When friction prevents the plates from sliding smoothly, stress builds up along fault lines until it suddenly overcomes friction, releasing energy in seismic waves that shake the ground."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-007",
+    "query": "टेलीफोन का आविष्कार किसने किया था?",
+    "Eng_Query": "Who invented the telephone?",
+    "query_type": "entity",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "टेलीफोन का आविष्कार अलेक्जेंडर ग्राहम बेल (Alexander Graham Bell) ने किया था, जिन्हें 1876 में इसका पहला अमेरिकी पेटेंट मिला था।",
+    "Eng_Answer": "The telephone was invented by Alexander Graham Bell, who received the first official US patent for the electromagnetic transmission of speech in March 1876.",
+    "answers": ["Alexander Graham Bell was awarded the first US patent for the telephone in 1876."],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Alexander Graham Bell was granted the first US patent for the telephone on March 7, 1876. Three days later, on March 10, 1876, Bell made the first successful telephone call to his assistant Thomas Watson, famously saying: 'Mr. Watson, come here, I want to see you.'"
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-008",
+    "query": "क्वांटम कंप्यूटिंग क्या है?",
+    "Eng_Query": "What is quantum computing?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "क्वांटम कंप्यूटिंग गणना का एक रूप है जो क्वांटम यांत्रिकी के सिद्धांतों जैसे सुपरपोजिशन और एंटैंगलमेंट का उपयोग करके क्यूबिट्स (qubits) पर जटिल गणनाएं करता है।",
+    "Eng_Answer": "Quantum computing is a computational paradigm utilizing the principles of quantum mechanics—such as superposition and entanglement—to process complex calculations exponentially faster than classical computers using quantum bits (qubits).",
+    "answers": [
+      "Quantum computing uses quantum mechanics principles like superposition and entanglement on qubits to solve computational problems intractable for classical computers."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Unlike classical computers that manipulate binary bits (0 or 1), quantum computers use quantum bits or qubits. Qubits can exist in a superposition of states simultaneously and become entangled, enabling quantum systems to explore vast solution spaces simultaneously for cryptography, molecular simulation, and optimization."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-009",
+    "query": "टीके कैसे काम करते हैं?",
+    "Eng_Query": "How do vaccines work?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "टीके शरीर की प्रतिरक्षा प्रणाली को किसी विशिष्ट रोगज़नक़ (वायरस या बैक्टीरिया) के कमजोर या हानिरहित हिस्से से परिचित कराते हैं, जिससे शरीर एंटीबॉडी और मेमोरी सेल तैयार करता है।",
+    "Eng_Answer": "Vaccines work by training the immune system to recognize and fight pathogens. They introduce a weakened, inactive antigen or mRNA blueprint, stimulating antibody and memory T/B cell production without causing disease.",
+    "answers": [
+      "Vaccines train the immune system with harmless antigen fragments or mRNA so it produces antibodies and immune memory against future infections."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Vaccines stimulate the body's adaptive immune system. By presenting an antigen (a dead virus, protein subunit, or mRNA code), the immune system produces targeted antibodies and establishes memory B and T cells. If the person later encounters the real pathogen, the immune system rapidly neutralizes it."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-010",
+    "query": "मानव हृदय का क्या कार्य है?",
+    "Eng_Query": "What is the function of the human heart?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "मानव हृदय एक मांसपेशी अंग है जो पूरे शरीर में रक्त पंप करता है, अंगों को ऑक्सीजन और पोषक तत्व पहुंचाता है और कार्बन डाइऑक्साइड और अपशिष्ट उत्पादों को हटाता है।",
+    "Eng_Answer": "The human heart is a muscular organ that pumps oxygenated blood and essential nutrients through the circulatory system to all body tissues while transporting carbon dioxide and metabolic waste to the lungs and kidneys.",
+    "answers": [
+      "The heart's primary function is pumping blood through the circulatory system to deliver oxygen and nutrients while removing metabolic waste."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "The human heart functions as a muscular pump in the cardiovascular system. It contains four chambers: the right atrium and ventricle pump deoxygenated blood to the lungs, while the left atrium and ventricle pump freshly oxygenated blood into the aorta for systemic distribution."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-011",
+    "query": "ग्लोबल वार्मिंग क्या है?",
+    "Eng_Query": "What is global warming?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "ग्लोबल वार्मिंग ग्रीनहाउस गैसों (जैसे CO2 और मीथेन) के उत्सर्जन के कारण पृथ्वी की सतह और वायुमंडल के औसत तापमान में दीर्घकालिक वृद्धि है।",
+    "Eng_Answer": "Global warming refers to the long-term increase in Earth's average surface temperature caused by the buildup of human-induced greenhouse gases like carbon dioxide and methane in the atmosphere.",
+    "answers": [
+      "Global warming is the gradual heating of Earth's climate system driven by human activities, primarily fossil fuel burning trapping heat in the atmosphere."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Global warming describes the ongoing rise in global average temperatures since the pre-industrial period. Human activities, primarily burning fossil fuels (coal, oil, gas) and deforestation, increase concentrations of greenhouse gases that trap infrared radiation in Earth's atmosphere."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-012",
+    "query": "जल चक्र क्या है?",
+    "Eng_Query": "What is the water cycle?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "जल चक्र पृथ्वी की सतह, वायुमंडल और भूमि के बीच पानी के निरंतर संचलन की प्रक्रिया है, जिसमें वाष्पीकरण, संघनन, वर्षा और प्रवाह शामिल हैं।",
+    "Eng_Answer": "The water cycle (hydrologic cycle) is the continuous movement of water on, above, and below the surface of the Earth through evaporation, condensation, precipitation, transpiration, and runoff.",
+    "answers": [
+      "The water cycle is the continuous biogeochemical circulation of water through evaporation, condensation, precipitation, and collection across Earth."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "The hydrologic cycle describes how water evaporates from oceans and lakes, transpires from plants, condenses into clouds in the atmosphere, falls back as rain or snow (precipitation), and flows through rivers and groundwater back into oceans."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-013",
+    "query": "ब्लैक होल क्या हैं?",
+    "Eng_Query": "What are black holes?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "ब्लैक होल अंतरिक्ष में अत्यधिक घनत्व और तीव्र गुरुत्वाकर्षण वाले क्षेत्र हैं, जहां से प्रकाश सहित कुछ भी बाहर नहीं निकल सकता है।",
+    "Eng_Answer": "Black holes are regions of spacetime where gravity is so intense that nothing—not even electromagnetic radiation or light—can escape past its boundary, known as the event horizon.",
+    "answers": [
+      "Black holes are celestial spacetime regions of extreme mass and gravitational pull where escape velocity exceeds the speed of light."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Predicted by Albert Einstein's general theory of relativity, black holes form when massive stars collapse under their own gravity at the end of their lifecycle. The boundary beyond which escape is impossible is the event horizon, and at the center lies a gravitational singularity."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-014",
+    "query": "पुनर्जागरण क्या था?",
+    "Eng_Query": "What was the Renaissance?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "पुनर्जागरण 14वीं से 17वीं शताब्दी के दौरान यूरोप में सांस्कृतिक, कलात्मक, राजनीतिक और आर्थिक पुनर्जन्म का एक प्रमुख काल था, जो इटली के फ्लोरेंस से शुरू हुआ था।",
+    "Eng_Answer": "The Renaissance was a fervent period of European cultural, artistic, scientific, and economic rebirth from the 14th to 17th century, bridging the Middle Ages to modernity and originating in Florence, Italy.",
+    "answers": [
+      "The Renaissance was a transformative European cultural movement marking the transition from the Middle Ages to modern history, emphasizing humanism, art, and scientific inquiry."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Starting in Florence in the 14th century, the Renaissance ('rebirth') witnessed renewed interest in classical antiquity, philosophy, and sciences. It produced iconic masters like Leonardo da Vinci, Michelangelo, and Galileo Galilei, fundamentally reshaping human thought and culture."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-015",
+    "query": "डीएनए और आरएनए में क्या अंतर है?",
+    "Eng_Query": "What is the difference between DNA and RNA?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "डीएनए में डीऑक्सीराइबोज शर्करा और थाइमिन के साथ डबल-हेलिक्स संरचना होती है, जबकि आरएनए में राइबोज शर्करा, यूरैसिल और आमतौर पर सिंगल-स्ट्रैंड संरचना होती है।",
+    "Eng_Answer": "DNA is double-stranded with deoxyribose sugar and thymine, storing genetic blueprints; RNA is single-stranded with ribose sugar and uracil, transferring genetic instructions and synthesizing proteins.",
+    "answers": [
+      "DNA is double-stranded with deoxyribose and thymine (storing genetic information), while RNA is single-stranded with ribose and uracil (synthesizing proteins)."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "DNA (deoxyribonucleic acid) and RNA (ribonucleic acid) differ in sugar backbone, nitrogenous bases, and structure. DNA contains deoxyribose sugar, adenine, guanine, cytosine, and thymine in a double helix. RNA contains ribose sugar, replaces thymine with uracil, and exists as a single strand."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-016",
+    "query": "औद्योगिक क्रांति क्या थी?",
+    "Eng_Query": "What was the Industrial Revolution?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "औद्योगिक क्रांति 18वीं शताब्दी के उत्तरार्ध में ब्रिटेन में शुरू हुआ हस्तशिल्प और कृषि से मशीनीकृत विनिर्माण और कारखानों में परिवर्तन का दौर था।",
+    "Eng_Answer": "The Industrial Revolution was the historic transition from agrarian and handicraft economies to machine-driven manufacturing, steam power, factories, and urbanization, beginning in Great Britain around 1760.",
+    "answers": [
+      "The Industrial Revolution transformed rural, agrarian societies into industrialized, urban economies through mechanized manufacturing and steam power."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Beginning in Great Britain around 1760, the Industrial Revolution revolutionized manufacturing through the steam engine, mechanized textile production, iron smelting, and railway networks. It triggered unprecedented economic growth, social transformation, and global trade expansion."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-017",
+    "query": "प्रकाश की गति क्या है?",
+    "Eng_Query": "What is the speed of light?",
+    "query_type": "entity",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "निर्वात (vacuum) में प्रकाश की गति लगभग 299,792,458 मीटर प्रति सेकंड (लगभग 300,000 किमी/सेकंड) है।",
+    "Eng_Answer": "The speed of light in a vacuum is exactly 299,792,458 meters per second (approximately 300,000 kilometers per second or 186,282 miles per second).",
+    "answers": [
+      "The speed of light in vacuum is 299,792,458 meters per second (approx 3 x 10^8 m/s)."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "The speed of light in a vacuum, denoted as 'c', is a universal physical constant equal to 299,792,458 m/s. According to special relativity, it is the maximum speed at which all conventional matter and information in the universe can travel."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-018",
+    "query": "नवीकरणीय ऊर्जा क्या है?",
+    "Eng_Query": "What is renewable energy?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "नवीकरणीय ऊर्जा प्राकृतिक स्रोतों जैसे सूर्य के प्रकाश, हवा, पानी और भूतापीय ताप से उत्पन्न होती है, जो प्राकृतिक रूप से पुनर्भरण होती है और कभी समाप्त नहीं होती।",
+    "Eng_Answer": "Renewable energy is energy derived from natural resources that replenish faster than they are consumed, such as solar, wind, hydroelectric, geothermal, and biomass energy.",
+    "answers": [
+      "Renewable energy comes from inexhaustible natural resources like sunlight, wind, and water that replenish naturally without depleting Earth's reserves."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Renewable energy sources—such as solar photovoltaic panels, wind turbines, hydroelectric dams, and geothermal reservoirs—produce clean power with minimal greenhouse gas emissions compared to fossil fuels, playing a central role in combating climate change."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-019",
+    "query": "इंटरनेट कैसे काम करता है?",
+    "Eng_Query": "How does the internet work?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "इंटरनेट कंप्यूटरों और सर्वरों का एक वैश्विक नेटवर्क है जो डेटा पैकेट को ट्रांसमिशन कंट्रोल प्रोटोकॉल/इंटरनेट प्रोटोकॉल (TCP/IP) के माध्यम से रूटर्स और केबलों द्वारा भेजता है।",
+    "Eng_Answer": "The internet functions as a global decentralized network of interconnected computers communicating via standardized protocols (TCP/IP), routing data packets across optical fiber cables, routers, and satellite links.",
+    "answers": [
+      "The internet operates by routing digital data packets between interconnected computers using TCP/IP protocol suites across global physical infrastructure."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "The internet is a global network of networks. When a user requests data, the information is divided into small packets, labeled with source and destination IP addresses, routed across internet service providers (ISPs) and undersea optical cables, and reassembled at the destination."
+      ]
+    }
+  },
+  {
+    "query_id": "msmarco-020",
+    "query": "आर्टिफिशियल इंटेलिजेंस कैसे सीखता है?",
+    "Eng_Query": "How does artificial intelligence learn?",
+    "query_type": "description",
+    "source_lang": "en",
+    "target_lang": "hi",
+    "Answer": "आर्टिफिशियल इंटेलिजेंस न्यूरल नेटवर्क और एल्गोरिदम के माध्यम से भारी मात्रा में डेटा का विश्लेषण करके, त्रुटियों (loss) को कम करके और बैकप्रॉपैगेश द्वारा वज़न (weights) को समायोजित करके सीखता है।",
+    "Eng_Answer": "Artificial intelligence learns by processing training datasets through artificial neural networks, computing prediction errors via loss functions, and iteratively optimizing parameters and weights using backpropagation and gradient descent.",
+    "answers": [
+      "AI learns by analyzing datasets through deep neural networks, adjusting internal weights via backpropagation and gradient descent to minimize errors."
+    ],
+    "passages": {
+      "is_selected": [1],
+      "passage_text": [
+        "Modern AI systems learn through deep learning architectures. By feeding millions of training examples into multilayer neural networks, the model calculates the error between its prediction and the ground truth. Through backpropagation and optimization algorithms like Adam or SGD, it iteratively adjusts its weights to recognize complex patterns."
+      ]
+    }
+  }
+]

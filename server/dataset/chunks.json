@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hh-goa-01",
+    "title": "Hacker House Goa 2026: Vision, Dates & Overview",
+    "category": "Event Details",
+    "tags": ["dates", "location", "overview", "2:47 PM Studio", "vision"],
+    "content": "Hacker House Goa 2026 is an elite 4-day deep-tech residency and builder sprint organized by 2:47 PM Studio. The event takes place from October 28 to October 31, 2026, on the coast of South Goa, India. The residency gathers 50 handpicked engineers, AI researchers, and systems architects to build production-ready software in high-impact domains including Multilingual Voice AI, Autonomous Edge Robotics, and Cryptographic Systems. Participants receive dedicated beach-side hacker zones, edge compute clusters, and 24/7 technical mentorship with direct access to top venture capital partners and frontier lab founders."
+  },
+  {
+    "id": "hh-goa-02",
+    "title": "Selection Process & Shortlisting Task 2 (VAANI)",
+    "category": "Admissions & Tasks",
+    "tags": ["shortlisting", "tasks", "task 2", "vaani", "requirements", "criteria"],
+    "content": "Admissions for Hacker House Goa 2026 follow a rigorous two-phase shortlisting model. Task 1 evaluates deep systems engineering and low-level code craft. Task 2 requires candidates to design and ship VAANI — a voice-enabled, multilingual Retrieval-Augmented Generation (RAG) assistant. Shortlisting Task 2 mandates sub-1.5-second end-to-end latency, native support for English, Hindi, and Telugu with strict zero-mixing output constraints, strict safety intent gating before vector lookup, in-memory cosine similarity retrieval, re-ranking to top candidate passages, and token-by-token streaming response delivery."
+  },
+  {
+    "id": "hh-goa-03",
+    "title": "VAANI Technical Architecture & Pipeline Specification",
+    "category": "Architecture",
+    "tags": ["architecture", "pipeline", "stt", "gemini", "cosine similarity", "reranking"],
+    "content": "The VAANI architecture operates as a deterministic 7-stage pipeline: (1) Audio ingestion via Web Speech API or manual text fallback; (2) Gemini-based intent safety classification; (3) Query language detection across EN, HI, and TE; (4) Semantic router classifying dataset-grounded vs general open-domain queries; (5) Vector retrieval top 8-10 chunks via normalized cosine similarity followed by re-ranking to top 3-5 high-relevance passages; (6) Strict factual grounding with Gemini 3.7 Flash enforcing contextual fidelity; and (7) Chunked Server-Sent Events (SSE) streaming output alongside verifiable source metadata and live telemetry counters."
+  },
+  {
+    "id": "hh-goa-04",
+    "title": "Safety Gating & Ethical Intent Protocols",
+    "category": "Safety & Governance",
+    "tags": ["safety", "refusal", "ethics", "intent", "phishing", "governance"],
+    "content": "VAANI implements strict semantic intent verification rather than naive keyword blacklisting. Educational inquiries about cybersecurity mechanisms (such as 'What is phishing?' or 'How does SQL injection work?') are categorized as safe and answered thoroughly. In contrast, requests for actionable exploits, malicious malware scripts, or illicit activities are immediately halted at the safety gate without querying the knowledge store. Unsafe requests trigger fixed refusal strings in the user's language: EN: 'This is a sensitive question. Please ask another question.', HI: 'यह एक संवेदनशील प्रश्न है। कृपया कोई दूसरा प्रश्न पूछें।', and TE: 'ఇది సున్నితమైన ప్రశ్న. దయచేసి మరొక ప్రశ్న అడగండి.'"
+  },
+  {
+    "id": "hh-goa-05",
+    "title": "Mentorship, Judging Rubrics & 2:47 PM Studio Team",
+    "category": "Mentorship & Judging",
+    "tags": ["mentors", "judges", "rubric", "evaluation", "design craft", "latency"],
+    "content": "The evaluation rubric for HH Goa 2026 submissions weights four distinct pillars: Technical Rigor (30%), Design Craft & Visual Polish (25%), Pipeline Latency & Streaming Performance (25%), and Factual Grounding Zero-Hallucination Ratio (20%). The mentorship cohort is led by the core team at 2:47 PM Studio, alongside visiting principal AI engineers and founders. Projects are graded through live real-time interactive demos where judges inspect raw telemetry, verify multilingual fidelity across Indic queries, and test edge-case safety triggers."
+  },
+  {
+    "id": "hh-goa-06",
+    "title": "Venue Logistics, Beach Zones & Hardware Infrastructure",
+    "category": "Logistics & Venue",
+    "tags": ["venue", "facilities", "hardware", "edge compute", "goa beach", "accommodation"],
+    "content": "The residency venue is situated at Palolem Beach in South Goa, featuring dedicated indoor air-conditioned workstations and outdoor shaded beachside cabanas. Infrastructure includes redundant 1 Gbps low-latency optical fiber lines, uninterrupted power backup, local NVIDIA RTX 4090 and H100 edge inference servers for testing local models, spatial audio recording booths for speech tuning, and 24-hour catering serving coastal Goan cuisine and specialty roasts. Full boarding and private cottages are provided to all 50 shortlisted fellows."
+  },
+  {
+    "id": "hh-goa-07",
+    "title": "Indic Multilingual Acoustic & Linguistic Handling",
+    "category": "Indic NLP",
+    "tags": ["indic", "hindi", "telugu", "english", "phonetics", "transliteration", "nlp"],
+    "content": "Handling Indic languages in VAANI requires specialized acoustic adaptation and linguistic coherence. VAANI detects the script and phonetic structure of user inputs to distinguish Devanagari Hindi, Telugu script, and Latin transliteration. Answers maintain strictly single-language purity without awkward mid-sentence code-mixing. For Hindi and Telugu queries, responses use natural native phrasing and respectful grammatical registers rather than literal word-for-word machine translation, preserving the colloquial conversational nuance expected in Indian developer ecosystems."
+  },
+  {
+    "id": "hh-goa-08",
+    "title": "Latency Budget & Performance Benchmarks",
+    "category": "Performance",
+    "tags": ["latency", "benchmarks", "performance", "tts", "response time", "budget"],
+    "content": "VAANI's production latency budget targets end-to-end completion within 1200ms to 1500ms on broadband connections. The latency breakdown allocates: Speech-to-Text interim display < 100ms, Safety & Routing classification < 300ms, In-Memory Vector Search & Re-ranking < 25ms, and Gemini Time-To-First-Token (TTFT) < 450ms with 30+ tokens/sec sustained stream velocity. All retrieval metrics and real-time execution timestamps are recorded live in the diagnostic debug drawer to ensure full telemetry transparency for evaluators."
+  }
+]

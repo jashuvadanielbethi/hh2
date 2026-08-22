@@ -275,7 +275,7 @@ export function useVoiceRecorder({
           // If 404 or failed, retry with direct /stt
           if (!response || !response.ok) {
             if (!response || response.status === 404) {
-              "https://hh2-zjgz.onrender.com/api/
+              "https://hh2-zjgz.onrender.com/api/stt"
                 method: "POST",
                 headers: {
                   "Content-Type": actualMime,

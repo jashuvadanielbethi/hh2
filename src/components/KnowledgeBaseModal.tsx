@@ -27,7 +27,7 @@ export const KnowledgeBaseModal: React.FC<KnowledgeBaseModalProps> = ({
       setLoading(true);
       (async () => {
         try {
-          let res = await fetch(""https://hh2-zjgz.onrender.com/api/dataset").catch(() => null);
+          let res = await fetch("https://hh2-zjgz.onrender.com/api/dataset").catch(() => null);
           if (!res || !res.ok) {
             res = await fetch("/dataset").catch(() => null);
           }

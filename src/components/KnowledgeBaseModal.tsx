@@ -27,7 +27,7 @@ export const KnowledgeBaseModal: React.FC<KnowledgeBaseModalProps> = ({
       setLoading(true);
       (async () => {
         try {
-          let res = await fetch("/api/dataset").catch(() => null);
+          let res = await fetch(""https://hh2-zjgz.onrender.com/api/dataset").catch(() => null);
           if (!res || !res.ok) {
             res = await fetch("/dataset").catch(() => null);
           }
@@ -51,9 +51,9 @@ export const KnowledgeBaseModal: React.FC<KnowledgeBaseModalProps> = ({
   const runSelfTest = async () => {
     setTesting(true);
     try {
-      let res = await fetch("/api/dataset/self-test").catch(() => null);
+     let res = await fetch("https://hh2-zjgz.onrender.com/api/dataset/self-test").catch(() => null);
       if (!res || !res.ok) {
-        res = await fetch("/dataset/self-test").catch(() => null);
+    let res = await fetch("https://hh2-zjgz.onrender.com/api/dataset/self-test").catch(() => null);
       }
       if (res && res.ok) {
         const data = await res.json();

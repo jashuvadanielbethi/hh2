@@ -135,7 +135,7 @@ export function useVaaniPipeline() {
       }));
 
       try {
-        let response = await fetch("/api/query/stream", {
+        let response = await fetch(""https://hh2-zjgz.onrender.com"https://hh2-zjgz.onrender.com/api/query/stream", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",

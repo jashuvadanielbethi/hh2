@@ -261,8 +261,8 @@ export function useVoiceRecorder({
         abortControllerRef.current = controller;
 
         try {
-          // Attempt /api/stt first
-          let response = await fetch("/api/stt", {
+          // Attempt "https://hh2-zjgz.onrender.com/api/stt first
+          let response = await fetch("https://hh2-zjgz.onrender.com/api/stt", {
             method: "POST",
             headers: {
               "Content-Type": actualMime,
@@ -275,7 +275,7 @@ export function useVoiceRecorder({
           // If 404 or failed, retry with direct /stt
           if (!response || !response.ok) {
             if (!response || response.status === 404) {
-              response = await fetch("/stt", {
+              "https://hh2-zjgz.onrender.com/api/
                 method: "POST",
                 headers: {
                   "Content-Type": actualMime,
